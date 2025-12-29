@@ -117,6 +117,4 @@ public class Board {
             case 9 -> board[2][2] = symbol;
         }
     }
-
-
 }

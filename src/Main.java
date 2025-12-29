@@ -4,19 +4,21 @@ public class Main {
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-
-
-        // Skapa två Player-objekt en gång (utanför loopen)
-        Player playerOne = new Player();
-        Player playerTwo = new Player();
+        // Skapa två separata spelare utanför loopen (en gång)
+        Player player1 = new Player();
+        Player player2 = new Player();
 
         while (true) {
+
+
+
             System.out.println();
             System.out.println("***** Three In Line Start *****");
             System.out.println("The available positions in the game:");
 
             // Create new Board object (declared here so it is visible to the game loop)
             Board board = new Board();
+
 
 
             // Show the numbered board
@@ -26,17 +28,26 @@ public class Main {
             board.printBoard();
 
 
-
-            // --- THE GAME (inner loop) --- //
+            // --- SPELET (inre loopen) ---
             while (true) {
-                playerOne.player1(board, scanner);  // Använd objektet
+                // Spelare 1 (X)
+                player1.makePlayerMove(board, scanner, 'X');
                 board.printBoard();
-                if (board.isGameOver()) break;
 
-                playerTwo.player2(board, scanner);  // Använd objektet
+                if (board.isGameOver()) {
+                    break;  // Avsluta om någon vann eller det blev oavgjort
+                }
+
+                // Spelare 2 (O)
+                player2.makePlayerMove(board, scanner, 'O');
                 board.printBoard();
-                if (board.isGameOver()) break;
+
+                if (board.isGameOver()) {
+                    break;
+                }
             }
+
+
 
             // --- PLAY AGAIN? --- //
             System.out.print("\nDo you want to play again? (yes/no): ");
