@@ -28,3 +28,5 @@ Spelet körs i terminalen och har stöd för att spela flera omgångar.
 1. Klona ner repot:
    ```bash
    git clone https://github.com/Pity222/Spelprojekt-Tre-i-rad.git
+   
+![Java](https://github.com/user-attachments/assets/9d3c7038-447f-47e5-ab57-f788e12816bc)
